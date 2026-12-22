@@ -73,9 +73,8 @@
     },
     {
       "path": "data/results/fda_model_comparison.json",
-      "kind": "copy",
-      "source_path": "data/results/fda_model_comparison.json",
-      "sha256": "bc52fba8a8e85b0d6728a81c0fc6a32cd5205cb28638691dd1593457b3743c20"
+      "kind": "generated",
+      "source_path": "data/results/fda_model_comparison.json"
     },
     {
       "path": "data/results/fda_risk_ranking_2023.csv",
@@ -85,15 +84,13 @@
     },
     {
       "path": "data/results/fda_risk_ranking_report.json",
-      "kind": "copy",
-      "source_path": "data/results/fda_risk_ranking_report.json",
-      "sha256": "67f1d4ebbb95aee3b5e61dc902406cea808d92e0ce3bdef51a281f920695de72"
+      "kind": "generated",
+      "source_path": "data/results/fda_risk_ranking_report.json"
     },
     {
       "path": "data/results/fda_temporal_baseline.json",
-      "kind": "copy",
-      "source_path": "data/results/fda_temporal_baseline.json",
-      "sha256": "bb79f545252b4f3f1a2cf06943b63be4c5ca114efc1e8e55500646ec9b1fd8ec"
+      "kind": "generated",
+      "source_path": "data/results/fda_temporal_baseline.json"
     },
     {
       "path": "docs/delivery/local-delivery.md",
@@ -149,6 +146,14 @@
     },
     {
       "path": "docs/features/F11.html",
+      "kind": "generated"
+    },
+    {
+      "path": "docs/images/overview.png",
+      "kind": "generated"
+    },
+    {
+      "path": "docs/images/workbench.png",
       "kind": "generated"
     },
     {
@@ -236,9 +241,8 @@
     },
     {
       "path": "fda_risk/streamlit_app.py",
-      "kind": "copy",
-      "source_path": "fda_risk/streamlit_app.py",
-      "sha256": "b19edcd2d184ca84621f80af848bb316b76f8d0f53fed3ba4068b49433598eea"
+      "kind": "generated",
+      "source_path": "fda_risk/streamlit_app.py"
     },
     {
       "path": "fda_risk/temporal_baseline.py",
@@ -342,9 +346,8 @@
     },
     {
       "path": "tests/test_streamlit_app.py",
-      "kind": "copy",
-      "source_path": "tests/test_streamlit_app.py",
-      "sha256": "fd81b377b2b69a5ab8e686c63d95928e5e256f02418d5b3071b52f11c156d77f"
+      "kind": "generated",
+      "source_path": "tests/test_streamlit_app.py"
     },
     {
       "path": "tests/test_temporal_baseline.py",

@@ -92,7 +92,12 @@ def main() -> None:
         model_main()
         return
     st.title('FDA 農藥殘留｜專案概況與探索分析')
-    st.write('FY2019–FY2023 · 樣本層級描述統計 · 作品集與模擬實務探索入口')
+    # 先用白話說明用途和操作，再顯示範圍、警語和數字。
+    st.write('這個工具把美國 FDA 五年的農藥殘留抽驗紀錄，整理成可以查詢的圖表，'
+             '讓你看出哪些食品、哪些來源國，在抽驗中較常被歸為「不利分類」（資料裡的代號是 LabClass 3）。')
+    st.write('**怎麼用：** 往下看各年度、食品和來源國的排行；從側邊選單切到「模型結果與風險工作台」，'
+             '可以依國家和食品代碼篩選，並查看每筆分數是怎麼算出來的。')
+    st.caption('FY2019–FY2023 · 樣本層級描述統計 · 作品集與模擬實務探索入口')
     st.warning(LIMITATION)
     threshold = st.number_input('比例排行最小樣本數', min_value=1, value=50,
                                 step=1, key='min_rate_samples')

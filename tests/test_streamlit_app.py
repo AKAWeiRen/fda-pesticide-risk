@@ -29,6 +29,18 @@ class StreamlitDashboardTests(unittest.TestCase):
         self.assertEqual(len(at.get('vega_lite_chart')), 5)
         self.assertTrue(any('整體市場' in w.value for w in at.warning))
 
+    def test_plain_intro_comes_before_warning_and_numbers(self):
+        # 第一次來的人要先看到「這是什麼、怎麼用」，才看到警語、數字和術語。
+        at = self.app()
+        shown = [(e.type, str(e.value) if e.type == 'markdown' else '')
+                 for e in at.main if e.type in ('markdown', 'alert', 'warning', 'number_input', 'metric')]
+        starts = [text[:4] for _, text in shown]
+        self.assertIn('這個工具', starts)
+        self.assertIn('**怎麼', starts)
+        first_other = next(i for i, (kind, _) in enumerate(shown) if kind != 'markdown')
+        self.assertLess(starts.index('這個工具'), starts.index('**怎麼'))
+        self.assertLess(starts.index('**怎麼'), first_other)
+
     def test_threshold_rerun(self):
         at = self.app()
         initial_years = at.dataframe[0].value.copy()

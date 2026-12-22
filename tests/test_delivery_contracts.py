@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SAVED_HASHES = {
     "data/processed/fda_samples_2019_2023.csv": "5539c32ab77bce653bb8e34a7b310435b8559de09c349a8c17c7d92737b42fa9",
     "data/processed/fda_modeling_2019_2023.csv": "237208561f3451e2303b6262cb9bbf9d61a5b6c8be168e2ac8cde904b3d01050",
-    "data/results/fda_temporal_baseline.json": "bb79f545252b4f3f1a2cf06943b63be4c5ca114efc1e8e55500646ec9b1fd8ec",
-    "data/results/fda_model_comparison.json": "bc52fba8a8e85b0d6728a81c0fc6a32cd5205cb28638691dd1593457b3743c20",
+    "data/results/fda_temporal_baseline.json": "98c87e1931449a7d771e8c412f8b4a08c541a2846d57daf20295277a788ad901",
+    "data/results/fda_model_comparison.json": "897e5a41e17f82e3b9164742f140983a56f101a48c97ec39d4d535d56da80d7a",
     "data/results/fda_risk_ranking_2023.csv": "3e6e464db6e0d0bac0de0197b2bb473ae0f95ac8597b33269bcfb45bf61e8ab5",
-    "data/results/fda_risk_ranking_report.json": "67f1d4ebbb95aee3b5e61dc902406cea808d92e0ce3bdef51a281f920695de72"
+    "data/results/fda_risk_ranking_report.json": "142dcbfb545185bf6ec51cc69555a8eddfbbf8310cade73cc49b77e6334810df"
 }
 
 
@@ -20,6 +20,22 @@ class DeliveryContractTests(unittest.TestCase):
         for path, expected in SAVED_HASHES.items():
             with self.subTest(path=path):
                 self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), expected)
+
+    def test_saved_reports_do_not_expose_local_paths(self):
+        # 公開的結果檔只能寫專案內的相對路徑，不能帶出產出者的電腦路徑或使用者名稱。
+        def strings(value):
+            if isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, list):
+                for item in value:
+                    yield from strings(item)
+            elif isinstance(value, str):
+                yield value
+        for path in sorted((ROOT/'data/results').glob('*.json')):
+            for text in strings(json.loads(path.read_text(encoding='utf-8'))):
+                with self.subTest(path=path.name, text=text[:80]):
+                    self.assertNotRegex(text, r'^(?:[A-Za-z]:[\\/]|/|~)|[\\/]Users[\\/]')
 
     def test_reports_match_source_and_ranking_bytes(self):
         source_hash = SAVED_HASHES['data/processed/fda_modeling_2019_2023.csv']
@@ -38,7 +54,8 @@ class DeliveryContractTests(unittest.TestCase):
 
     def test_readme_retains_usage_and_risk_boundaries(self):
         text = (ROOT/'README.md').read_text(encoding='utf-8')
-        for expected in ('公開部署狀態：尚未公開部署', '127.0.0.1',
+        for expected in ('公開部署狀態：已公開部署',
+                         'https://fda-pesticide-risk.streamlit.app/', '127.0.0.1',
                          'python -m pip install -r requirements-ui.txt',
                          'python -m streamlit run fda_risk/streamlit_app.py',
                          'python -m unittest discover -s tests -v',
